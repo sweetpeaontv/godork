@@ -35,8 +35,11 @@ Write-Host "Building Godot $version (windows)..."
 & py -3.10 -m SCons platform=windows target=template_release -j $env:NUMBER_OF_PROCESSORS
 & py -3.10 -m SCons platform=windows target=template_debug -j $env:NUMBER_OF_PROCESSORS
 
-$outDir = Get-VersionedBuildDir -Version $version
 $binDir = Join-Path $godotDir "bin"
+$outDir = Get-VersionedBuildDir -Version $version
+
+$steamDll = Join-Path $godotDir "modules\godotsteam\sdk\redistributable_bin\win64\steam_api64.dll"
+Copy-Item -Path $steamDll -Destination $binDir -Force
 
 Get-ChildItem -Path $binDir -Force | Where-Object {
 	$_.Name -like "godot.windows*" -or

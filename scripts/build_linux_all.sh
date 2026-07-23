@@ -33,6 +33,8 @@ scons platform=linuxbsd target=editor -j"$(nproc)"
 scons platform=linuxbsd target=template_release -j"$(nproc)"
 scons platform=linuxbsd target=template_debug -j"$(nproc)"
 
+cp modules/godotsteam/sdk/redistributable_bin/linux64/libsteam_api.so bin/
+
 out_dir="$(get_versioned_build_dir "$version")"
 shopt -s nullglob
 for path in bin/godot.linuxbsd* bin/steam_api* bin/libsteam_api*; do
